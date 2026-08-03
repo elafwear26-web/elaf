@@ -19,6 +19,7 @@ export default async function Home() {
 
 
 
+
   const products = (productsData || []).map((product) => ({
 
 
@@ -81,12 +82,13 @@ export default async function Home() {
 
         className="
         relative
-        min-h-screen
+        h-screen
         w-full
         overflow-hidden
         "
 
       >
+
 
 
 
@@ -101,16 +103,16 @@ export default async function Home() {
 
           priority
 
-          quality={100}
+          quality={90}
 
           unoptimized
 
           sizes="100vw"
 
           className="
-          object-contain
-          object-center
-          bg-black
+          object-cover
+          object-[center_40%]
+          md:object-center
           "
 
         />
@@ -239,6 +241,7 @@ export default async function Home() {
 
 
 
+
         <div
 
           className="
@@ -323,7 +326,6 @@ export default async function Home() {
 
 
 
-
           <p
 
             className="
@@ -345,7 +347,6 @@ export default async function Home() {
 
 
         </div>
-
 
 
 
@@ -457,14 +458,18 @@ export default async function Home() {
           flex-col
           md:flex-row
           items-center
+
           justify-between
+
           gap-4
+
           text-xs
+
           text-gray-400
+
           "
 
         >
-
 
 
 
@@ -486,7 +491,6 @@ export default async function Home() {
 
 
 
-
           <div
 
             className="
@@ -497,7 +501,6 @@ export default async function Home() {
           >
 
 
-
             <a href="#">
 
               Instagram
@@ -505,15 +508,11 @@ export default async function Home() {
             </a>
 
 
-
-
             <a href="#">
 
               TikTok
 
             </a>
-
-
 
 
             <a href="#">
@@ -525,7 +524,6 @@ export default async function Home() {
 
 
           </div>
-
 
 
 
@@ -545,10 +543,7 @@ export default async function Home() {
 
 
 
-
-
       </footer>
-
 
 
 
