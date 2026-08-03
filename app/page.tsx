@@ -73,13 +73,15 @@ export default async function Home() {
 
 
 
+
+
       <section
 
         id="top"
 
         className="
         relative
-        h-screen
+        min-h-screen
         w-full
         overflow-hidden
         "
@@ -106,8 +108,9 @@ export default async function Home() {
           sizes="100vw"
 
           className="
-          object-cover
+          object-contain
           object-center
+          bg-black
           "
 
         />
@@ -159,18 +162,27 @@ export default async function Home() {
 
 
 
-        <div className="
-        text-center
-        mb-16
-        ">
+        <div
+
+          className="
+          text-center
+          mb-16
+          "
+
+        >
 
 
-          <p className="
-          text-gray-400
-          tracking-[6px]
-          text-xs
-          uppercase
-          ">
+
+          <p
+
+            className="
+            text-gray-400
+            tracking-[6px]
+            text-xs
+            uppercase
+            "
+
+          >
 
             First Drop
 
@@ -179,12 +191,17 @@ export default async function Home() {
 
 
 
-          <h2 className="
-          text-5xl
-          md:text-6xl
-          mt-5
-          font-serif
-          ">
+
+          <h2
+
+            className="
+            text-5xl
+            md:text-6xl
+            mt-5
+            font-serif
+            "
+
+          >
 
             The Collection
 
@@ -193,17 +210,24 @@ export default async function Home() {
 
 
 
-          <p className="
-          mt-5
-          text-gray-500
-          max-w-xl
-          mx-auto
-          ">
+
+          <p
+
+            className="
+            mt-5
+            text-gray-500
+            max-w-xl
+            mx-auto
+            "
+
+          >
 
             Designed with simplicity,
             comfort and a timeless identity.
 
           </p>
+
+
 
 
 
@@ -215,16 +239,21 @@ export default async function Home() {
 
 
 
+        <div
 
-        <div className="
-        grid
-        grid-cols-1
-        md:grid-cols-2
-        lg:grid-cols-4
-        gap-10
-        max-w-7xl
-        mx-auto
-        ">
+          className="
+          grid
+          grid-cols-1
+          md:grid-cols-2
+          lg:grid-cols-4
+          gap-10
+          max-w-7xl
+          mx-auto
+          "
+
+        >
+
+
 
 
           {products.map((product)=>(
@@ -243,18 +272,12 @@ export default async function Home() {
 
 
 
+
         </div>
 
 
-      </section>
 
-
-
-
-
-
-
-      <section
+      </section>      <section
 
         id="about"
 
@@ -269,20 +292,28 @@ export default async function Home() {
 
 
 
-        <div className="
-        max-w-5xl
-        mx-auto
-        text-center
-        ">
+        <div
+
+          className="
+          max-w-5xl
+          mx-auto
+          text-center
+          "
+
+        >
 
 
 
-          <h2 className="
-          text-4xl
-          md:text-5xl
-          font-serif
-          mb-4
-          ">
+          <h2
+
+            className="
+            text-4xl
+            md:text-5xl
+            font-serif
+            mb-4
+            "
+
+          >
 
             About ELAF
 
@@ -292,23 +323,29 @@ export default async function Home() {
 
 
 
-          <p className="
-          text-gray-300
-          leading-7
-          max-w-2xl
-          mx-auto
-          ">
 
+          <p
+
+            className="
+            text-gray-300
+            leading-7
+            max-w-2xl
+            mx-auto
+            "
+
+          >
 
             ELAF is a premium clothing brand built around
             identity, simplicity and modern luxury.
-
 
           </p>
 
 
 
+
+
         </div>
+
 
 
 
@@ -334,19 +371,28 @@ export default async function Home() {
 
 
 
-        <div className="
-        max-w-5xl
-        mx-auto
-        text-center
-        ">
+
+        <div
+
+          className="
+          max-w-5xl
+          mx-auto
+          text-center
+          "
+
+        >
 
 
 
-          <h2 className="
-          text-3xl
-          font-serif
-          mb-3
-          ">
+          <h2
+
+            className="
+            text-3xl
+            font-serif
+            mb-3
+            "
+
+          >
 
             ELAF
 
@@ -356,17 +402,21 @@ export default async function Home() {
 
 
 
-          <p className="
-          text-gray-400
-          text-sm
-          ">
+          <p
 
+            className="
+            text-gray-400
+            text-sm
+            leading-6
+            "
+
+          >
 
             Premium clothing designed around identity,
             simplicity and timeless elegance.
 
-
           </p>
+
 
 
 
@@ -397,25 +447,36 @@ export default async function Home() {
 
 
 
-        <div className="
-        max-w-6xl
-        mx-auto
-        flex
-        flex-col
-        md:flex-row
-        items-center
-        justify-between
-        gap-4
-        text-xs
-        text-gray-400
-        ">
+
+        <div
+
+          className="
+          max-w-6xl
+          mx-auto
+          flex
+          flex-col
+          md:flex-row
+          items-center
+          justify-between
+          gap-4
+          text-xs
+          text-gray-400
+          "
+
+        >
 
 
-          <span className="
-          text-white
-          font-semibold
-          tracking-[2px]
-          ">
+
+
+          <span
+
+            className="
+            text-white
+            font-semibold
+            tracking-[2px]
+            "
+
+          >
 
             ELAF
 
@@ -425,28 +486,46 @@ export default async function Home() {
 
 
 
-          <div className="
-          flex
-          gap-4
-          ">
+
+          <div
+
+            className="
+            flex
+            gap-4
+            "
+
+          >
+
 
 
             <a href="#">
+
               Instagram
+
             </a>
 
 
+
+
             <a href="#">
+
               TikTok
+
             </a>
+
+
 
 
             <a href="#">
+
               Website
+
             </a>
+
 
 
           </div>
+
 
 
 
@@ -460,11 +539,17 @@ export default async function Home() {
 
 
 
+
+
         </div>
 
 
 
+
+
       </footer>
+
+
 
 
 
