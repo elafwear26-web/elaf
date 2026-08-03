@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+
+:root {
+
+  --background: #ffffff;
+
+  --foreground: #000000;
+
+}
+
+
+
+html {
+
+  scroll-behavior: smooth;
+
+}
+
+
+
+
+
+body {
+
+  background: var(--background);
+
+  color: var(--foreground);
+
+}
+
+
+
+
+
+
+
+
+
+/* PRODUCT IMAGE FADE ANIMATION */
+
+
+@keyframes product-image {
+
+
+  from {
+
+    opacity: 0;
+
+    transform: scale(1.04);
+
+  }
+
+
+
+  to {
+
+    opacity: 1;
+
+    transform: scale(1);
+
+  }
+
+
+}
+
+
+
+.animate-product-image {
+
+  animation: product-image 0.8s ease forwards;
+
+}
+
+
+
+
+
+
+
+
+
+/* HERO BACKGROUND ZOOM */
+
+
+@keyframes hero-zoom {
+
+
+  from {
+
+    transform: scale(1);
+
+  }
+
+
+
+  to {
+
+    transform: scale(1.05);
+
+  }
+
+
+}
+
+
+
+.animate-hero-zoom {
+
+
+  animation: hero-zoom 15s ease-out forwards;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* LOADING BAR */
+
+
+@keyframes loading-bar {
+
+
+  0% {
+
+    transform: translateX(-100%);
+
+  }
+
+
+
+  50% {
+
+    transform: translateX(0);
+
+  }
+
+
+
+  100% {
+
+    transform: translateX(100%);
+
+  }
+
+
+}
+
+
+
+.animate-loading-bar {
+
+
+  animation: loading-bar 1.4s ease-in-out infinite;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* REMOVE IMAGE DRAG */
+
+
+img {
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+
+}
+
+
+
+
+
+
+
+
+
+/* SMOOTH CLICK EFFECT */
+
+
+button,
+a {
+
+  -webkit-tap-highlight-color: transparent;
+
+}
