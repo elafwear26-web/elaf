@@ -44,6 +44,7 @@ export default function Navbar(){
 
 
 
+
   function changeLanguage(){
 
     const newLang = lang === "EN" ? "AR" : "EN";
@@ -107,6 +108,7 @@ export default function Navbar(){
 
 
 
+
       <div
 
         className="
@@ -125,33 +127,9 @@ export default function Navbar(){
 
         justify-between
 
-        gap-3
-
         "
 
       >
-
-
-
-
-
-        <Link href="/">
-
-          <Image
-
-            src="/elaf-logo-transparent.png"
-
-            alt="ELAF"
-
-            width={75}
-
-            height={40}
-
-            className="object-contain"
-
-          />
-
-        </Link>
 
 
 
@@ -166,13 +144,9 @@ export default function Navbar(){
 
           items-center
 
-          gap-3
+          gap-5
 
-          sm:gap-7
-
-          text-xs
-
-          sm:text-sm
+          sm:gap-8
 
           "
 
@@ -180,31 +154,22 @@ export default function Navbar(){
 
 
 
-          <Link
 
-          href="/"
+          <Link href="/">
 
-          className="hover:opacity-60 transition"
+            <Image
 
-          >
+              src="/elaf-logo-transparent.png"
 
-            Home
+              alt="ELAF"
 
-          </Link>
+              width={75}
 
+              height={40}
 
+              className="object-contain"
 
-
-
-          <Link
-
-          href="/products"
-
-          className="hover:opacity-60 transition"
-
-          >
-
-            Collection
+            />
 
           </Link>
 
@@ -212,21 +177,79 @@ export default function Navbar(){
 
 
 
-          <Link
+          <div
 
-          href="/#about"
+            className="
 
-          className="hover:opacity-60 transition"
+            hidden
+
+            md:flex
+
+            items-center
+
+            gap-7
+
+            text-sm
+
+            "
 
           >
 
-            About
 
-          </Link>
+
+            <Link
+
+            href="/"
+
+            className="hover:opacity-60 transition"
+
+            >
+
+              Home
+
+            </Link>
+
+
+
+
+
+            <Link
+
+            href="/products"
+
+            className="hover:opacity-60 transition"
+
+            >
+
+              Collection
+
+            </Link>
+
+
+
+
+
+            <Link
+
+            href="/#about"
+
+            className="hover:opacity-60 transition"
+
+            >
+
+              About
+
+            </Link>
+
+
+
+          </div>
 
 
 
         </div>
+
+
 
 
 
@@ -301,17 +324,13 @@ export default function Navbar(){
 
           border-white/40
 
-          px-2
-
-          sm:px-3
+          px-3
 
           py-1
 
           rounded-full
 
-          text-[10px]
-
-          sm:text-xs
+          text-xs
 
           "
 
@@ -324,14 +343,15 @@ export default function Navbar(){
 
 
 
+
         </div>
 
 
 
 
 
-
       </div>
+
 
 
 
