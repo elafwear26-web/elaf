@@ -8,13 +8,18 @@ import { supabase } from "@/lib/supabase";
 export default async function Home() {
 
 
-  const { data: productsData } = await supabase
+  const { data: productsData, error } = await supabase
 
     .from("products")
 
     .select("*")
 
-    .order("created_at", { ascending: false });
+    .order("id", { ascending: false });
+
+
+
+
+  console.log("PRODUCTS:", productsData);
 
 
 
@@ -36,9 +41,14 @@ export default async function Home() {
 
       product.image_url ||
 
-      (Array.isArray(product.images)
+      (
+        Array.isArray(product.images)
+
         ? product.images[0]
-        : product.images) ||
+
+        : product.images
+
+      ) ||
 
       "/images/tshirt1.png",
 
@@ -51,13 +61,15 @@ export default async function Home() {
 
       ? product.images
 
-      : [
+      :
 
-          product.image_url ||
+      [
 
-          "/images/tshirt1.png"
+        product.image_url ||
 
-        ],
+        "/images/tshirt1.png"
+
+      ],
 
 
 
@@ -75,8 +87,8 @@ export default async function Home() {
       Number(product.stock_xxl || 0),
 
 
-  }));
 
+  }));
 
 
 
@@ -97,15 +109,10 @@ export default async function Home() {
         id="top"
 
         className="
-
         relative
-
         h-screen
-
         w-full
-
         overflow-hidden
-
         "
 
       >
@@ -131,13 +138,9 @@ export default async function Home() {
           sizes="100vw"
 
           className="
-
           object-cover
-
           object-[center_40%]
-
           md:object-center
-
           "
 
         />
@@ -149,13 +152,9 @@ export default async function Home() {
         <div
 
           className="
-
           absolute
-
           inset-0
-
           bg-black/35
-
           "
 
         />
@@ -185,19 +184,14 @@ export default async function Home() {
 
 
 
-
       <section
 
         id="collection"
 
         className="
-
         py-24
-
         px-6
-
         bg-white
-
         "
 
       >
@@ -205,15 +199,11 @@ export default async function Home() {
 
 
 
-
         <div
 
           className="
-
           text-center
-
           mb-16
-
           "
 
         >
@@ -221,19 +211,13 @@ export default async function Home() {
 
 
 
-
           <p
 
             className="
-
             text-gray-400
-
             tracking-[6px]
-
             text-xs
-
             uppercase
-
             "
 
           >
@@ -246,20 +230,13 @@ export default async function Home() {
 
 
 
-
-
           <h2
 
             className="
-
             text-5xl
-
             md:text-6xl
-
             mt-5
-
             font-serif
-
             "
 
           >
@@ -272,19 +249,13 @@ export default async function Home() {
 
 
 
-
           <p
 
             className="
-
             mt-5
-
             text-gray-500
-
             max-w-xl
-
             mx-auto
-
             "
 
           >
@@ -298,33 +269,16 @@ export default async function Home() {
 
 
 
-
-        </div>
-
-
-
-
-
-
-
-        <div
+        </div>        <div
 
           className="
-
           grid
-
           grid-cols-1
-
           md:grid-cols-2
-
           lg:grid-cols-4
-
           gap-10
-
           max-w-7xl
-
           mx-auto
-
           "
 
         >
@@ -366,20 +320,16 @@ export default async function Home() {
 
 
 
+
       <section
 
         id="about"
 
         className="
-
         bg-black
-
         text-white
-
         py-16
-
         px-6
-
         "
 
       >
@@ -387,17 +337,12 @@ export default async function Home() {
 
 
 
-
         <div
 
           className="
-
           max-w-5xl
-
           mx-auto
-
           text-center
-
           "
 
         >
@@ -405,19 +350,13 @@ export default async function Home() {
 
 
 
-
           <h2
 
             className="
-
             text-4xl
-
             md:text-5xl
-
             font-serif
-
             mb-4
-
             "
 
           >
@@ -430,25 +369,100 @@ export default async function Home() {
 
 
 
-
           <p
 
             className="
-
             text-gray-300
-
             leading-7
-
             max-w-2xl
-
             mx-auto
-
             "
 
           >
 
             ELAF is a premium clothing brand built around
             identity, simplicity and modern luxury.
+
+          </p>
+
+
+
+
+
+        </div>
+
+
+
+
+      </section>
+
+
+
+
+
+
+
+
+      <section
+
+        className="
+        bg-black
+        text-white
+        py-10
+        px-6
+        "
+
+      >
+
+
+
+
+
+        <div
+
+          className="
+          max-w-5xl
+          mx-auto
+          text-center
+          "
+
+        >
+
+
+
+
+
+          <h2
+
+            className="
+            text-3xl
+            font-serif
+            mb-3
+            "
+
+          >
+
+            ELAF
+
+          </h2>
+
+
+
+
+
+
+          <p
+
+            className="
+            text-gray-400
+            text-sm
+            leading-6
+            "
+
+          >
+
+            Premium clothing designed around identity,
+            simplicity and timeless elegance.
 
           </p>
 
@@ -471,21 +485,14 @@ export default async function Home() {
 
 
 
-
       <footer
 
         className="
-
         bg-black
-
         border-t
-
         border-white/10
-
         py-5
-
         px-5
-
         "
 
       >
@@ -493,30 +500,20 @@ export default async function Home() {
 
 
 
+
         <div
 
           className="
-
           max-w-6xl
-
           mx-auto
-
           flex
-
           flex-col
-
           md:flex-row
-
           items-center
-
           justify-between
-
           gap-4
-
           text-xs
-
           text-gray-400
-
           "
 
         >
@@ -524,7 +521,15 @@ export default async function Home() {
 
 
 
-          <span className="text-white font-semibold tracking-[2px]">
+          <span
+
+            className="
+            text-white
+            font-semibold
+            tracking-[2px]
+            "
+
+          >
 
             ELAF
 
@@ -535,7 +540,17 @@ export default async function Home() {
 
 
 
-          <div className="flex gap-4">
+
+          <div
+
+            className="
+            flex
+            gap-4
+            "
+
+          >
+
+
 
 
             <a href="#">
@@ -545,11 +560,17 @@ export default async function Home() {
             </a>
 
 
+
+
+
             <a href="#">
 
               TikTok
 
             </a>
+
+
+
 
 
             <a href="#">
@@ -559,7 +580,11 @@ export default async function Home() {
             </a>
 
 
+
+
+
           </div>
+
 
 
 
@@ -582,6 +607,7 @@ export default async function Home() {
 
 
       </footer>
+
 
 
 
