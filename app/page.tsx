@@ -19,20 +19,17 @@ export default async function Home() {
 
 
 
+
   const products = (productsData || []).map((product) => ({
 
 
     id: product.id.toString(),
 
-
     name: product.name,
-
 
     price: `EGP ${product.price}`,
 
-
     image: product.image_url,
-
 
 
     images:
@@ -42,7 +39,6 @@ export default async function Home() {
       ? product.images
 
       : [product.image_url],
-
 
 
     stock:
@@ -67,7 +63,10 @@ export default async function Home() {
 
   return (
 
+
     <main className="bg-white text-black">
+
+
 
 
 
@@ -83,6 +82,7 @@ export default async function Home() {
         "
 
       >
+
 
 
 
@@ -105,8 +105,8 @@ export default async function Home() {
 
           className="
           object-cover
-          object-center
-          animate-hero-zoom
+          object-[center_30%]
+          md:object-center
           "
 
         />
@@ -142,17 +142,20 @@ export default async function Home() {
 
 
 
+
+
       <section
 
         id="collection"
 
         className="
         py-24
-        px-8
+        px-6
         bg-white
         "
 
       >
+
 
 
 
@@ -164,7 +167,6 @@ export default async function Home() {
           "
 
         >
-
 
 
 
@@ -182,7 +184,6 @@ export default async function Home() {
             First Drop
 
           </p>
-
 
 
 
@@ -224,8 +225,8 @@ export default async function Home() {
 
 
 
-
         </div>
+
 
 
 
@@ -235,6 +236,7 @@ export default async function Home() {
 
           className="
           grid
+          grid-cols-1
           md:grid-cols-2
           lg:grid-cols-4
           gap-10
@@ -243,7 +245,6 @@ export default async function Home() {
           "
 
         >
-
 
 
 
@@ -262,12 +263,20 @@ export default async function Home() {
           ))}
 
 
-
         </div>
 
 
+
       </section>
-            <section
+
+
+
+
+
+
+
+
+      <section
 
         id="about"
 
@@ -282,7 +291,6 @@ export default async function Home() {
 
 
 
-
         <div
 
           className="
@@ -292,7 +300,6 @@ export default async function Home() {
           "
 
         >
-
 
 
 
@@ -314,13 +321,10 @@ export default async function Home() {
 
 
 
-
-
           <p
 
             className="
             text-gray-300
-            text-base
             leading-7
             max-w-2xl
             mx-auto
@@ -335,13 +339,12 @@ export default async function Home() {
 
 
 
-
         </div>
 
 
 
-
       </section>
+
 
 
 
@@ -362,7 +365,6 @@ export default async function Home() {
 
 
 
-
         <div
 
           className="
@@ -375,16 +377,11 @@ export default async function Home() {
 
 
 
-
-          <h2
-
-            className="
-            text-3xl
-            font-serif
-            mb-3
-            "
-
-          >
+          <h2 className="
+          text-3xl
+          font-serif
+          mb-3
+          ">
 
             ELAF
 
@@ -392,18 +389,10 @@ export default async function Home() {
 
 
 
-
-
-
-          <p
-
-            className="
-            text-gray-400
-            text-sm
-            leading-6
-            "
-
-          >
+          <p className="
+          text-gray-400
+          text-sm
+          ">
 
             Premium clothing designed around identity,
             simplicity and timeless elegance.
@@ -412,13 +401,12 @@ export default async function Home() {
 
 
 
-
         </div>
 
 
 
-
       </section>
+
 
 
 
@@ -432,12 +420,11 @@ export default async function Home() {
         bg-black
         border-t
         border-white/10
-        py-3
+        py-5
         px-5
         "
 
       >
-
 
 
 
@@ -447,8 +434,11 @@ export default async function Home() {
           max-w-6xl
           mx-auto
           flex
+          flex-col
+          md:flex-row
           items-center
           justify-between
+          gap-4
           text-xs
           text-gray-400
           "
@@ -457,15 +447,11 @@ export default async function Home() {
 
 
 
-          <span
-
-            className="
-            text-white
-            font-semibold
-            tracking-[2px]
-            "
-
-          >
+          <span className="
+          text-white
+          font-semibold
+          tracking-[2px]
+          ">
 
             ELAF
 
@@ -474,77 +460,28 @@ export default async function Home() {
 
 
 
-
-          <div
-
-            className="
-            flex
-            gap-4
-            "
-
-          >
+          <div className="
+          flex
+          gap-4
+          ">
 
 
-
-            <a
-
-              href="#"
-
-              className="
-              hover:text-white
-              transition
-              "
-
-            >
-
+            <a href="#">
               Instagram
-
             </a>
 
 
-
-
-
-            <a
-
-              href="#"
-
-              className="
-              hover:text-white
-              transition
-              "
-
-            >
-
+            <a href="#">
               TikTok
-
             </a>
 
 
-
-
-
-            <a
-
-              href="#"
-
-              className="
-              hover:text-white
-              transition
-              "
-
-            >
-
+            <a href="#">
               Website
-
             </a>
-
-
-
 
 
           </div>
-
 
 
 
@@ -557,10 +494,7 @@ export default async function Home() {
 
 
 
-
-
         </div>
-
 
 
 
@@ -570,7 +504,9 @@ export default async function Home() {
 
 
 
+
     </main>
+
 
   );
 
