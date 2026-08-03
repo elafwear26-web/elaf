@@ -165,25 +165,19 @@ export default function EditProductForm({
 
         .from("products")
 
-        .update({
+.update({
+  name: form.name,
+  price: Number(form.price),
+  description: form.description,
+  fabric: form.fabric,
+  fit: form.fit,
+  sizes: form.sizes,
+  stock: Number(form.stock),
 
-          name: form.name,
+  image_url: imageUrl,
 
-          price: Number(form.price),
-
-          description: form.description,
-
-          fabric: form.fabric,
-
-          fit: form.fit,
-
-          sizes: form.sizes,
-
-          stock: Number(form.stock),
-
-          image_url: imageUrl,
-
-        })
+  images: [imageUrl], // تحديث أول صورة في المتجر أيضًا
+})
 
         .eq("id", product.id);
 
