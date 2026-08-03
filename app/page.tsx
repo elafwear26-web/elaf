@@ -19,17 +19,20 @@ export default async function Home() {
 
 
 
-
   const products = (productsData || []).map((product) => ({
 
 
     id: product.id.toString(),
 
+
     name: product.name,
+
 
     price: `EGP ${product.price}`,
 
+
     image: product.image_url,
+
 
 
     images:
@@ -39,6 +42,7 @@ export default async function Home() {
       ? product.images
 
       : [product.image_url],
+
 
 
     stock:
@@ -61,12 +65,11 @@ export default async function Home() {
 
 
 
+
   return (
 
 
     <main className="bg-white text-black">
-
-
 
 
 
@@ -82,7 +85,6 @@ export default async function Home() {
         "
 
       >
-
 
 
 
@@ -105,8 +107,7 @@ export default async function Home() {
 
           className="
           object-cover
-          object-[center_30%]
-          md:object-center
+          object-center
           "
 
         />
@@ -158,28 +159,18 @@ export default async function Home() {
 
 
 
-
-        <div
-
-          className="
-          text-center
-          mb-16
-          "
-
-        >
+        <div className="
+        text-center
+        mb-16
+        ">
 
 
-
-          <p
-
-            className="
-            text-gray-400
-            tracking-[6px]
-            text-xs
-            uppercase
-            "
-
-          >
+          <p className="
+          text-gray-400
+          tracking-[6px]
+          text-xs
+          uppercase
+          ">
 
             First Drop
 
@@ -188,16 +179,12 @@ export default async function Home() {
 
 
 
-          <h2
-
-            className="
-            text-5xl
-            md:text-6xl
-            mt-5
-            font-serif
-            "
-
-          >
+          <h2 className="
+          text-5xl
+          md:text-6xl
+          mt-5
+          font-serif
+          ">
 
             The Collection
 
@@ -206,22 +193,17 @@ export default async function Home() {
 
 
 
-          <p
-
-            className="
-            mt-5
-            text-gray-500
-            max-w-xl
-            mx-auto
-            "
-
-          >
+          <p className="
+          mt-5
+          text-gray-500
+          max-w-xl
+          mx-auto
+          ">
 
             Designed with simplicity,
             comfort and a timeless identity.
 
           </p>
-
 
 
 
@@ -232,20 +214,17 @@ export default async function Home() {
 
 
 
-        <div
 
-          className="
-          grid
-          grid-cols-1
-          md:grid-cols-2
-          lg:grid-cols-4
-          gap-10
-          max-w-7xl
-          mx-auto
-          "
 
-        >
-
+        <div className="
+        grid
+        grid-cols-1
+        md:grid-cols-2
+        lg:grid-cols-4
+        gap-10
+        max-w-7xl
+        mx-auto
+        ">
 
 
           {products.map((product)=>(
@@ -263,12 +242,11 @@ export default async function Home() {
           ))}
 
 
+
         </div>
 
 
-
       </section>
-
 
 
 
@@ -291,28 +269,20 @@ export default async function Home() {
 
 
 
-        <div
-
-          className="
-          max-w-5xl
-          mx-auto
-          text-center
-          "
-
-        >
+        <div className="
+        max-w-5xl
+        mx-auto
+        text-center
+        ">
 
 
 
-          <h2
-
-            className="
-            text-4xl
-            md:text-5xl
-            font-serif
-            mb-4
-            "
-
-          >
+          <h2 className="
+          text-4xl
+          md:text-5xl
+          font-serif
+          mb-4
+          ">
 
             About ELAF
 
@@ -321,19 +291,18 @@ export default async function Home() {
 
 
 
-          <p
 
-            className="
-            text-gray-300
-            leading-7
-            max-w-2xl
-            mx-auto
-            "
+          <p className="
+          text-gray-300
+          leading-7
+          max-w-2xl
+          mx-auto
+          ">
 
-          >
 
             ELAF is a premium clothing brand built around
             identity, simplicity and modern luxury.
+
 
           </p>
 
@@ -365,15 +334,11 @@ export default async function Home() {
 
 
 
-        <div
-
-          className="
-          max-w-5xl
-          mx-auto
-          text-center
-          "
-
-        >
+        <div className="
+        max-w-5xl
+        mx-auto
+        text-center
+        ">
 
 
 
@@ -389,13 +354,17 @@ export default async function Home() {
 
 
 
+
+
           <p className="
           text-gray-400
           text-sm
           ">
 
+
             Premium clothing designed around identity,
             simplicity and timeless elegance.
+
 
           </p>
 
@@ -428,23 +397,18 @@ export default async function Home() {
 
 
 
-        <div
-
-          className="
-          max-w-6xl
-          mx-auto
-          flex
-          flex-col
-          md:flex-row
-          items-center
-          justify-between
-          gap-4
-          text-xs
-          text-gray-400
-          "
-
-        >
-
+        <div className="
+        max-w-6xl
+        mx-auto
+        flex
+        flex-col
+        md:flex-row
+        items-center
+        justify-between
+        gap-4
+        text-xs
+        text-gray-400
+        ">
 
 
           <span className="
@@ -456,6 +420,7 @@ export default async function Home() {
             ELAF
 
           </span>
+
 
 
 
@@ -486,6 +451,7 @@ export default async function Home() {
 
 
 
+
           <span>
 
             © 2026
@@ -499,7 +465,6 @@ export default async function Home() {
 
 
       </footer>
-
 
 
 

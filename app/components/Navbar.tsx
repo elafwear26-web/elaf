@@ -11,21 +11,36 @@ export default function Navbar(){
   const { cart } = useCart();
 
   const [scrolled,setScrolled] = useState(false);
-  const [open,setOpen] = useState(false);
   const [lang,setLang] = useState("EN");
 
 
   useEffect(()=>{
 
-    const handleScroll = ()=>{
+    function handleScroll(){
+
       setScrolled(window.scrollY > 40);
+
+    }
+
+
+    window.addEventListener(
+      "scroll",
+      handleScroll
+    );
+
+
+    return ()=>{
+
+      window.removeEventListener(
+        "scroll",
+        handleScroll
+      );
+
     };
 
-    window.addEventListener("scroll",handleScroll);
-
-    return ()=>window.removeEventListener("scroll",handleScroll);
 
   },[]);
+
 
 
 
@@ -35,225 +50,296 @@ export default function Navbar(){
 
     setLang(newLang);
 
+
     document.documentElement.dir =
       newLang === "AR" ? "rtl" : "ltr";
+
+
+    document.documentElement.lang =
+      newLang === "AR" ? "ar" : "en";
 
   }
 
 
 
+
+
   return (
 
-<nav
+    <nav
 
-className={`
-fixed
-top-0
-left-0
-w-full
-z-50
-transition-all
-duration-500
-text-white
+      className={`
 
-${
-scrolled
-?
-"bg-black/80 backdrop-blur-xl py-3"
-:
-"bg-transparent py-5"
-}
+      fixed
 
-`}
+      top-0
 
->
+      left-0
 
+      w-full
 
-<div className="
-max-w-7xl
-mx-auto
-px-5
-flex
-items-center
-justify-between
-">
+      z-50
 
+      transition-all
 
-<Link href="/">
+      duration-500
 
-<Image
+      text-white
 
-src="/elaf-logo-transparent.png"
 
-alt="ELAF"
+      ${
+        scrolled
 
-width={75}
+        ?
 
-height={40}
+        "bg-black/80 backdrop-blur-xl py-3 shadow-lg"
 
-className="object-contain"
+        :
 
-/>
+        "bg-transparent py-5"
 
-</Link>
+      }
 
+      `}
 
+    >
 
-{/* Desktop */}
 
-<div className="
-hidden
-md:flex
-items-center
-gap-8
-text-sm
-">
 
 
-<Link href="/">Home</Link>
+      <div
 
-<Link href="/products">Collection</Link>
+        className="
 
-<Link href="/#about">About</Link>
+        max-w-7xl
 
+        mx-auto
 
-</div>
+        px-4
 
+        sm:px-6
 
+        flex
 
+        items-center
 
+        justify-between
 
-<div className="
-hidden
-md:flex
-items-center
-gap-5
-text-sm
-">
+        gap-3
 
+        "
 
-<Link href={`/cart`}>
-Cart ({cart.length})
-</Link>
+      >
 
 
-<Link href="/login">
-Login
-</Link>
 
 
-<button
 
-onClick={changeLanguage}
+        <Link href="/">
 
-className="
-border
-border-white/40
-px-3
-py-1
-rounded-full
-"
+          <Image
 
->
+            src="/elaf-logo-transparent.png"
 
-{lang}
+            alt="ELAF"
 
-</button>
+            width={75}
 
+            height={40}
 
-</div>
+            className="object-contain"
 
+          />
 
+        </Link>
 
 
 
-{/* Mobile Button */}
 
-<button
 
-onClick={()=>setOpen(!open)}
 
-className="
-md:hidden
-text-2xl
-"
+        <div
 
->
+          className="
 
-☰
+          flex
 
-</button>
+          items-center
 
+          gap-3
 
-</div>
+          sm:gap-7
 
+          text-xs
 
+          sm:text-sm
 
+          "
 
+        >
 
-{/* Mobile Menu */}
 
-{
-open &&
 
-<div className="
-md:hidden
-bg-black/90
-backdrop-blur-xl
-px-6
-py-8
-space-y-6
-text-center
-">
+          <Link
 
+          href="/"
 
-<Link onClick={()=>setOpen(false)} href="/">
-Home
-</Link>
+          className="hover:opacity-60 transition"
 
+          >
 
-<Link onClick={()=>setOpen(false)} href="/products">
-Collection
-</Link>
+            Home
 
+          </Link>
 
-<Link onClick={()=>setOpen(false)} href="/#about">
-About
-</Link>
 
 
-<Link onClick={()=>setOpen(false)} href="/cart">
-Cart ({cart.length})
-</Link>
 
 
-<Link onClick={()=>setOpen(false)} href="/login">
-Login
-</Link>
+          <Link
 
+          href="/products"
 
-<button
-onClick={changeLanguage}
-className="
-border
-border-white/40
-px-4
-py-2
-rounded-full
-"
->
-{lang}
-</button>
+          className="hover:opacity-60 transition"
 
+          >
 
-</div>
+            Collection
 
-}
+          </Link>
 
 
-</nav>
+
+
+
+          <Link
+
+          href="/#about"
+
+          className="hover:opacity-60 transition"
+
+          >
+
+            About
+
+          </Link>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <div
+
+          className="
+
+          flex
+
+          items-center
+
+          gap-3
+
+          sm:gap-5
+
+          text-xs
+
+          sm:text-sm
+
+          "
+
+        >
+
+
+
+
+          <Link
+
+          href="/cart"
+
+          className="hover:opacity-60 transition"
+
+          >
+
+            Cart ({cart.length})
+
+          </Link>
+
+
+
+
+
+          <Link
+
+          href="/login"
+
+          className="hover:opacity-60 transition"
+
+          >
+
+            Login
+
+          </Link>
+
+
+
+
+
+
+
+          <button
+
+          onClick={changeLanguage}
+
+          className="
+
+          border
+
+          border-white/40
+
+          px-2
+
+          sm:px-3
+
+          py-1
+
+          rounded-full
+
+          text-[10px]
+
+          sm:text-xs
+
+          "
+
+          >
+
+            {lang}
+
+          </button>
+
+
+
+
+        </div>
+
+
+
+
+
+
+      </div>
+
+
+
+
+    </nav>
 
 
   );
+
 
 }
