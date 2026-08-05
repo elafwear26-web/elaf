@@ -12,6 +12,8 @@ export default function AddProductPage() {
 
     name: "",
     price: "",
+    old_price: "",
+    sale_price: "",
     description: "",
     fabric: "",
     fit: "Oversized",
@@ -32,7 +34,6 @@ export default function AddProductPage() {
 
 
   const [loading, setLoading] = useState(false);
-
 
 
 
@@ -58,6 +59,7 @@ export default function AddProductPage() {
 
 
 
+
   function handleImages(files:File[]) {
 
 
@@ -76,6 +78,7 @@ export default function AddProductPage() {
 
 
   }
+
 
 
 
@@ -174,6 +177,7 @@ export default function AddProductPage() {
 
 
 
+
         const {data}=supabase.storage
 
           .from("products")
@@ -190,16 +194,7 @@ export default function AddProductPage() {
         );
 
 
-      }
-
-
-
-
-
-
-
-
-      const {error:insertError}=await supabase
+      }      const {error:insertError}=await supabase
 
         .from("products")
 
@@ -211,6 +206,22 @@ export default function AddProductPage() {
 
 
           price:Number(product.price),
+
+
+          old_price: product.old_price
+
+          ? Number(product.old_price)
+
+          : null,
+
+
+
+          sale_price: product.sale_price
+
+          ? Number(product.sale_price)
+
+          : null,
+
 
 
           description:product.description,
@@ -267,7 +278,6 @@ export default function AddProductPage() {
 
 
 
-
       if(insertError){
 
         throw insertError;
@@ -283,12 +293,17 @@ export default function AddProductPage() {
 
 
 
+
       setProduct({
 
 
         name:"",
 
         price:"",
+
+        old_price:"",
+
+        sale_price:"",
 
         description:"",
 
@@ -321,6 +336,7 @@ export default function AddProductPage() {
 
 
 
+
     }catch(error:any){
 
 
@@ -338,7 +354,6 @@ export default function AddProductPage() {
 
 
   }
-
 
 
 
@@ -372,6 +387,7 @@ Add Product
 
 
 
+
 <input
 name="name"
 placeholder="Product Name"
@@ -388,6 +404,28 @@ className="w-full border p-4 rounded-xl"
 name="price"
 placeholder="Price"
 value={product.price}
+onChange={handleChange}
+className="w-full border p-4 rounded-xl"
+/>
+
+
+
+
+<input
+name="old_price"
+placeholder="Old Price (optional)"
+value={product.old_price}
+onChange={handleChange}
+className="w-full border p-4 rounded-xl"
+/>
+
+
+
+
+<input
+name="sale_price"
+placeholder="Sale Price (optional)"
+value={product.sale_price}
 onChange={handleChange}
 className="w-full border p-4 rounded-xl"
 />
@@ -524,6 +562,7 @@ className="w-full border p-4 rounded-xl"
 
 
 
+
 {
 previewImages.length > 0 && (
 
@@ -604,6 +643,7 @@ rounded-full
 
 
 
+
 <button
 
 onClick={saveProduct}
@@ -637,6 +677,7 @@ loading
 
 
 </button>
+
 
 
 
