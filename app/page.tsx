@@ -8,18 +8,13 @@ import { supabase } from "@/lib/supabase";
 export default async function Home() {
 
 
-  const { data: productsData, error } = await supabase
+  const { data: productsData } = await supabase
 
     .from("products")
 
     .select("*")
 
     .order("id", { ascending: false });
-
-
-
-
-  console.log("PRODUCTS:", productsData);
 
 
 
@@ -31,10 +26,35 @@ export default async function Home() {
     id: product.id.toString(),
 
 
+
     name: product.name,
 
 
+
     price: `EGP ${product.price}`,
+
+
+
+    old_price:
+
+      product.old_price
+
+      ? `EGP ${product.old_price}`
+
+      : "",
+
+
+
+    sale_price:
+
+      product.sale_price
+
+      ? `EGP ${product.sale_price}`
+
+      : "",
+
+
+
 
 
     image:
@@ -42,6 +62,7 @@ export default async function Home() {
       product.image_url ||
 
       (
+
         Array.isArray(product.images)
 
         ? product.images[0]
@@ -51,6 +72,7 @@ export default async function Home() {
       ) ||
 
       "/images/tshirt1.png",
+
 
 
 
@@ -74,6 +96,7 @@ export default async function Home() {
 
 
 
+
     stock:
 
       Number(product.stock_s || 0) +
@@ -89,6 +112,7 @@ export default async function Home() {
 
 
   }));
+
 
 
 
@@ -167,8 +191,6 @@ export default async function Home() {
 
 
 
-
-
         <HeroContent />
 
 
@@ -176,8 +198,6 @@ export default async function Home() {
 
 
       </section>
-
-
 
 
 
@@ -199,6 +219,7 @@ export default async function Home() {
 
 
 
+
         <div
 
           className="
@@ -207,6 +228,7 @@ export default async function Home() {
           "
 
         >
+
 
 
 
@@ -269,7 +291,14 @@ export default async function Home() {
 
 
 
-        </div>        <div
+        </div>
+
+
+
+
+
+
+        <div
 
           className="
           grid
@@ -286,8 +315,9 @@ export default async function Home() {
 
 
 
+          {
 
-          {products.map((product)=>(
+          products.map((product)=>(
 
 
             <ProductCard
@@ -299,8 +329,11 @@ export default async function Home() {
             />
 
 
-          ))}
+          ))
 
+
+
+          }
 
 
 
@@ -312,9 +345,6 @@ export default async function Home() {
 
 
       </section>
-
-
-
 
 
 
@@ -337,6 +367,7 @@ export default async function Home() {
 
 
 
+
         <div
 
           className="
@@ -346,6 +377,7 @@ export default async function Home() {
           "
 
         >
+
 
 
 
@@ -394,90 +426,8 @@ export default async function Home() {
 
 
 
-      </section>
-
-
-
-
-
-
-
-
-      <section
-
-        className="
-        bg-black
-        text-white
-        py-10
-        px-6
-        "
-
-      >
-
-
-
-
-
-        <div
-
-          className="
-          max-w-5xl
-          mx-auto
-          text-center
-          "
-
-        >
-
-
-
-
-
-          <h2
-
-            className="
-            text-3xl
-            font-serif
-            mb-3
-            "
-
-          >
-
-            ELAF
-
-          </h2>
-
-
-
-
-
-
-          <p
-
-            className="
-            text-gray-400
-            text-sm
-            leading-6
-            "
-
-          >
-
-            Premium clothing designed around identity,
-            simplicity and timeless elegance.
-
-          </p>
-
-
-
-
-
-        </div>
-
-
-
-
 
       </section>
-
 
 
 
@@ -521,6 +471,7 @@ export default async function Home() {
 
 
 
+
           <span
 
             className="
@@ -540,7 +491,6 @@ export default async function Home() {
 
 
 
-
           <div
 
             className="
@@ -551,16 +501,11 @@ export default async function Home() {
           >
 
 
-
-
             <a href="#">
 
               Instagram
 
             </a>
-
-
-
 
 
             <a href="#">
@@ -570,9 +515,6 @@ export default async function Home() {
             </a>
 
 
-
-
-
             <a href="#">
 
               Website
@@ -580,11 +522,7 @@ export default async function Home() {
             </a>
 
 
-
-
-
           </div>
-
 
 
 

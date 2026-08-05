@@ -17,18 +17,27 @@ export default function LoginPage(){
   const [loading,setLoading] = useState(false);
 
 
+
   async function loginEmail(){
+
+    console.log("LOGIN BUTTON CLICKED");
+
 
     setLoading(true);
 
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
 
       email,
 
       password,
 
     });
+
+
+
+    console.log("LOGIN DATA:", data);
+
 
 
     if(error){
@@ -42,12 +51,14 @@ export default function LoginPage(){
     }
 
 
+
     router.push("/");
 
     router.refresh();
 
 
   }
+
 
 
 
@@ -106,7 +117,6 @@ export default function LoginPage(){
 
 
 
-
       <div
 
         className="
@@ -141,6 +151,7 @@ export default function LoginPage(){
 
 
 
+
         <button
 
           onClick={loginGoogle}
@@ -162,6 +173,7 @@ export default function LoginPage(){
         >
 
 
+
           <img
 
             src="/google.png"
@@ -176,10 +188,14 @@ export default function LoginPage(){
           />
 
 
+
           Continue with Google
 
 
+
         </button>
+
+
 
 
 
@@ -198,6 +214,7 @@ export default function LoginPage(){
 
           <div className="h-px bg-gray-200 flex-1"/>
 
+
           <span className="text-gray-400 text-sm">
 
             OR
@@ -209,6 +226,7 @@ export default function LoginPage(){
 
 
         </div>
+
 
 
 
@@ -290,6 +308,7 @@ export default function LoginPage(){
 
           {loading ? "Loading..." : "Login"}
 
+
         </button>
 
 
@@ -324,6 +343,7 @@ export default function LoginPage(){
           >
 
             Create Account
+
 
           </Link>
 

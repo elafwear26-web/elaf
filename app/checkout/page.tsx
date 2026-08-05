@@ -14,11 +14,8 @@ export default function CheckoutPage(){
   const router = useRouter();
 
 
-
   const [name,setName] = useState("");
-
   const [phone,setPhone] = useState("");
-
   const [address,setAddress] = useState("");
 
   const [shippingPrice,setShippingPrice] = useState(0);
@@ -29,12 +26,12 @@ export default function CheckoutPage(){
 
 
 
+
   useEffect(()=>{
 
     getShippingPrice();
 
   },[]);
-
 
 
 
@@ -58,18 +55,13 @@ export default function CheckoutPage(){
 
     if(!error && data){
 
-
-      setShippingPrice(
-
-        Number(data.shipping_price)
-
-      );
-
+      setShippingPrice(Number(data.shipping_price));
 
     }
 
 
   }
+
 
 
 
@@ -90,8 +82,6 @@ export default function CheckoutPage(){
 
 
 
-
-
   const shipping =
 
     productsTotal >= 2000
@@ -104,12 +94,7 @@ export default function CheckoutPage(){
 
 
 
-
-
-  const finalTotal =
-
-    productsTotal + shipping;
-
+  const finalTotal = productsTotal + shipping;
 
 
 
@@ -122,35 +107,27 @@ export default function CheckoutPage(){
 
     switch(size){
 
-
       case "S":
         return "stock_s";
-
 
       case "M":
         return "stock_m";
 
-
       case "L":
         return "stock_l";
-
 
       case "XL":
         return "stock_xl";
 
-
       case "XXL":
         return "stock_xxl";
-
 
       default:
         return null;
 
     }
 
-
   }
-
 
 
 
@@ -175,6 +152,7 @@ export default function CheckoutPage(){
 
 
 
+
     if(cart.length===0){
 
       alert("Cart is empty");
@@ -182,8 +160,6 @@ export default function CheckoutPage(){
       return;
 
     }
-
-
 
 
 
@@ -198,6 +174,35 @@ export default function CheckoutPage(){
 
 
 
+      const {
+        data:{
+          session
+        }
+
+      } = await supabase.auth.getSession();
+
+
+
+
+
+      if(!session){
+
+        alert("Please login before ordering");
+
+        router.push("/login");
+
+        return;
+
+      }
+
+
+
+
+
+
+
+
+
       for(const item of cart){
 
 
@@ -205,7 +210,6 @@ export default function CheckoutPage(){
 
 
         if(!column) continue;
-
 
 
 
@@ -223,25 +227,13 @@ export default function CheckoutPage(){
 
 
 
-
-        if(!product) continue;
-
-
-
-
-
-        if(Number(product[column]) < item.quantity){
-
+        if(product && Number(product[column]) < item.quantity){
 
           throw new Error(
-
             `${item.name} is out of stock`
-
           );
 
-
         }
-
 
 
       }
@@ -261,9 +253,14 @@ export default function CheckoutPage(){
       .insert({
 
 
+        user_id: session.user.id,
+
+
         customer_name:name,
 
+
         customer_phone:phone,
+
 
         customer_address:address,
 
@@ -278,7 +275,6 @@ export default function CheckoutPage(){
 
 
         status:"Pending"
-
 
 
       })
@@ -307,8 +303,7 @@ export default function CheckoutPage(){
 
 
 
-      const items=cart.map(item=>({
-
+      const items = cart.map(item=>({
 
 
         order_id:order.id,
@@ -329,9 +324,7 @@ export default function CheckoutPage(){
         size:item.size
 
 
-
       }));
-
 
 
 
@@ -344,7 +337,6 @@ export default function CheckoutPage(){
       .from("order_items")
 
       .insert(items);
-
 
 
 
@@ -367,12 +359,10 @@ export default function CheckoutPage(){
       for(const item of cart){
 
 
-
         const column=getStockColumn(item.size);
 
 
         if(!column) continue;
-
 
 
 
@@ -391,33 +381,25 @@ export default function CheckoutPage(){
 
 
 
-
-        if(!product) continue;
-
+        if(product){
 
 
+          await supabase
+
+          .from("products")
+
+          .update({
+
+            [column]:
+
+            Number(product[column]) - item.quantity
+
+          })
+
+          .eq("id",product.id);
 
 
-
-
-
-        await supabase
-
-        .from("products")
-
-        .update({
-
-
-          [column]:
-
-          Number(product[column]) - item.quantity
-
-
-
-        })
-
-        .eq("id",product.id);
-
+        }
 
 
       }
@@ -436,26 +418,20 @@ export default function CheckoutPage(){
 
         headers:{
 
-
           "Content-Type":"application/json"
 
         },
 
-
         body:JSON.stringify({
 
-
           message:`
-
 
 🛒 NEW ELAF ORDER
 
 
 👤 ${name}
 
-
 📞 ${phone}
-
 
 📍 ${address}
 
@@ -465,7 +441,6 @@ export default function CheckoutPage(){
 
 ${cart.map(item=>`
 
-
 ${item.name}
 
 Size: ${item.size}
@@ -474,20 +449,7 @@ Qty: ${item.quantity}
 
 EGP ${item.price * item.quantity}
 
-
 `).join("\n")}
-
-
-
-💵 Products:
-
-EGP ${productsTotal}
-
-
-
-🚚 Shipping:
-
-${shipping === 0 ? "FREE" : `EGP ${shipping}`}
 
 
 
@@ -501,11 +463,9 @@ Status:
 
 Pending
 
-
 `
 
         })
-
 
       });
 
@@ -521,15 +481,15 @@ Pending
       alert("Order placed successfully");
 
 
-      router.push("/");
+      router.push("/account/orders");
 
 
 
 
 
+    }
 
-    }catch(error:any){
-
+    catch(error:any){
 
 
       console.log(error);
@@ -538,15 +498,16 @@ Pending
       alert(error.message);
 
 
+    }
 
-    }finally{
+
+    finally{
 
 
       setLoading(false);
 
 
     }
-
 
 
   }
@@ -561,29 +522,18 @@ Pending
 
   return(
 
-
-
     <main className="min-h-screen bg-white text-black px-8 py-16">
 
 
-
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
-
-
-
-
 
 
         <div>
 
 
           <h1 className="text-4xl font-semibold mb-8">
-
             Checkout
-
           </h1>
-
-
 
 
 
@@ -601,9 +551,6 @@ Pending
 
 
 
-
-
-
           <input
 
           placeholder="Phone Number"
@@ -618,10 +565,6 @@ Pending
 
 
 
-
-
-
-
           <textarea
 
           placeholder="Address"
@@ -633,10 +576,6 @@ Pending
           className="w-full border p-4 rounded-xl mb-4"
 
           />
-
-
-
-
 
 
 
@@ -662,28 +601,16 @@ Pending
 
 
 
-
-
-
-
         <div className="bg-[#f7f7f7] p-8 rounded-2xl">
 
 
-
           <h2 className="text-2xl font-semibold mb-6">
-
             Your Order
-
           </h2>
 
 
 
-
-
-
-
           {cart.map(item=>(
-
 
 
             <div
@@ -693,8 +620,6 @@ Pending
             className="flex justify-between mb-4"
 
             >
-
-
 
               <p>
 
@@ -708,30 +633,18 @@ Pending
 
                 </span>
 
-
               </p>
-
-
-
 
 
               <p>
-
-              EGP {item.price * item.quantity}
-
+                EGP {item.price * item.quantity}
               </p>
-
 
 
             </div>
 
 
-
           ))}
-
-
-
-
 
 
 
@@ -739,107 +652,48 @@ Pending
 
 
 
-
-
-
-
           <div className="flex justify-between mb-3">
 
+            <span>Products</span>
 
-            <span>
-
-              Products
-
-            </span>
-
-
-            <span>
-
-              EGP {productsTotal}
-
-            </span>
-
+            <span>EGP {productsTotal}</span>
 
           </div>
-
-
-
-
-
 
 
 
           <div className="flex justify-between mb-5">
 
+            <span>Shipping</span>
 
             <span>
-
-              Shipping
-
+              {shipping === 0 ? "FREE" : `EGP ${shipping}`}
             </span>
-
-
-            <span>
-
-
-              {shipping === 0 && productsTotal >= 2000
-
-              ? "FREE"
-
-              : `EGP ${shipping}`
-
-              }
-
-
-            </span>
-
 
           </div>
-
-
-
 
 
 
 
           <div className="flex justify-between text-xl font-bold">
 
+            <span>Total</span>
 
             <span>
-
-              Total
-
-            </span>
-
-
-
-            <span>
-
               EGP {finalTotal}
-
             </span>
-
 
           </div>
-
-
 
 
 
         </div>
 
 
-
-
-
-
       </div>
 
 
-
     </main>
-
-
 
   );
 

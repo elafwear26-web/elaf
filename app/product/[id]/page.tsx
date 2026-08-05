@@ -2,7 +2,6 @@ import ProductClient from "./TestClient";
 import { supabase } from "@/lib/supabase";
 
 
-
 export default async function ProductPage({
 
   params,
@@ -18,12 +17,7 @@ export default async function ProductPage({
 }) {
 
 
-
   const { id } = await params;
-
-
-
-
 
 
 
@@ -36,9 +30,6 @@ export default async function ProductPage({
     .eq("id", Number(id))
 
     .single();
-
-
-
 
 
 
@@ -62,10 +53,6 @@ export default async function ProductPage({
 
 
 
-
-
-
-
   return (
 
 
@@ -84,8 +71,19 @@ export default async function ProductPage({
         price: Number(product.price),
 
 
-        image: product.image_url,
+        old_price:
 
+          Number(product.old_price || 0),
+
+
+
+        sale_price:
+
+          Number(product.sale_price || 0),
+
+
+
+        image: product.image_url,
 
 
 
@@ -102,14 +100,9 @@ export default async function ProductPage({
 
 
 
-
-
         description:
 
           product.description || "",
-
-
-
 
 
 
@@ -121,14 +114,9 @@ export default async function ProductPage({
 
 
 
-
-
-
         fit:
 
           product.fit || "",
-
-
 
 
 
@@ -158,15 +146,9 @@ export default async function ProductPage({
 
 
 
-
-
-
-
         stock_s:
 
           Number(product.stock_s || 0),
-
-
 
 
 
@@ -180,13 +162,9 @@ export default async function ProductPage({
 
 
 
-
-
         stock_l:
 
           Number(product.stock_l || 0),
-
-
 
 
 
@@ -200,13 +178,9 @@ export default async function ProductPage({
 
 
 
-
-
         stock_xxl:
 
           Number(product.stock_xxl || 0),
-
-
 
 
 

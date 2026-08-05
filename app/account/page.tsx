@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
@@ -10,43 +11,89 @@ export default function AccountPage(){
   const router = useRouter();
 
   const [user,setUser] = useState<any>(null);
+  const [profile,setProfile] = useState<any>(null);
   const [loading,setLoading] = useState(true);
+
 
 
   useEffect(()=>{
 
 
-    async function getUser(){
+    async function getAccount(){
+
 
       const {
         data:{
           session
         }
+
       } = await supabase.auth.getSession();
+
 
 
 
       if(!session){
 
-        router.push("/");
+        router.push("/login");
 
         return;
 
       }
 
 
+
+
       setUser(session.user);
 
+
+
+
+
+      const {
+        data,
+        error
+
+      } = await supabase
+
+      .from("profiles")
+
+      .select("*")
+
+      .eq("id",session.user.id)
+
+      .single();
+
+
+
+
+
+      if(!error){
+
+        setProfile(data);
+
+      }
+
+
+
+
+
       setLoading(false);
+
 
 
     }
 
 
-    getUser();
+
+    getAccount();
+
 
 
   },[router]);
+
+
+
+
 
 
 
@@ -57,7 +104,9 @@ export default function AccountPage(){
 
     await supabase.auth.signOut();
 
-    router.push("/");
+
+    router.push("/login");
+
 
     router.refresh();
 
@@ -68,9 +117,13 @@ export default function AccountPage(){
 
 
 
+
+
+
+
   if(loading){
 
-    return (
+    return(
 
       <div className="
       min-h-screen
@@ -91,27 +144,38 @@ export default function AccountPage(){
 
 
 
-  return (
+
+
+
+  return(
+
 
     <main className="
     min-h-screen
-    flex
-    items-center
-    justify-center
-    bg-black
-    text-white
+    bg-[#f7f7f7]
+    px-6
+    py-32
     ">
 
 
       <div className="
-      text-center
-      space-y-6
+      max-w-xl
+      mx-auto
+      bg-white
+      rounded-3xl
+      shadow-sm
+      p-8
       ">
 
 
+
+
+
         <h1 className="
-        text-3xl
-        font-bold
+        text-4xl
+        font-serif
+        mb-8
+        text-center
         ">
 
           My Account
@@ -120,11 +184,152 @@ export default function AccountPage(){
 
 
 
-        <p>
 
-          {user?.email}
 
-        </p>
+
+
+        <div className="
+        space-y-6
+        ">
+
+
+
+
+
+          <div>
+
+            <p className="text-gray-400 text-sm">
+              Name
+            </p>
+
+            <p className="text-lg font-medium">
+              {profile?.full_name || "-"}
+            </p>
+
+          </div>
+
+
+
+
+
+
+          <div>
+
+            <p className="text-gray-400 text-sm">
+              Email
+            </p>
+
+            <p className="text-lg font-medium">
+              {user?.email || "-"}
+            </p>
+
+          </div>
+
+
+
+
+
+
+          <div>
+
+            <p className="text-gray-400 text-sm">
+              Phone
+            </p>
+
+            <p className="text-lg font-medium">
+              {profile?.phone || "-"}
+            </p>
+
+          </div>
+
+
+
+
+
+
+          <div>
+
+            <p className="text-gray-400 text-sm">
+              Address
+            </p>
+
+            <p className="text-lg font-medium">
+              {profile?.address || "-"}
+            </p>
+
+          </div>
+
+
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        <Link
+
+        href="/account/edit"
+
+        className="
+        block
+        text-center
+        mt-8
+        border
+        border-black
+        py-4
+        rounded-xl
+        hover:bg-black
+        hover:text-white
+        transition
+        "
+
+        >
+
+          Edit Profile
+
+        </Link>
+
+
+
+
+
+
+
+
+
+        <Link
+
+        href="/account/orders"
+
+        className="
+        block
+        text-center
+        mt-4
+        bg-black
+        text-white
+        py-4
+        rounded-xl
+        hover:bg-gray-800
+        transition
+        "
+
+        >
+
+          My Orders
+
+        </Link>
+
+
+
+
+
 
 
 
@@ -134,11 +339,15 @@ export default function AccountPage(){
         onClick={logout}
 
         className="
-        bg-white
+        mt-4
+        w-full
+        bg-gray-100
         text-black
-        px-6
-        py-3
-        rounded-full
+        py-4
+        rounded-xl
+        hover:bg-black
+        hover:text-white
+        transition
         "
 
         >
@@ -149,11 +358,14 @@ export default function AccountPage(){
 
 
 
+
+
+
       </div>
 
 
-
     </main>
+
 
   );
 

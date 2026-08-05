@@ -25,6 +25,10 @@ export default function EditProductPage() {
 
   const [price,setPrice] = useState("");
 
+  const [oldPrice,setOldPrice] = useState("");
+
+  const [salePrice,setSalePrice] = useState("");
+
   const [description,setDescription] = useState("");
 
   const [fabric,setFabric] = useState("");
@@ -97,6 +101,29 @@ export default function EditProductPage() {
 
     setPrice(String(data.price));
 
+
+    setOldPrice(
+
+      data.old_price
+
+      ? String(data.old_price)
+
+      : ""
+
+    );
+
+
+    setSalePrice(
+
+      data.sale_price
+
+      ? String(data.sale_price)
+
+      : ""
+
+    );
+
+
     setDescription(data.description || "");
 
     setFabric(data.fabric || "");
@@ -136,8 +163,6 @@ export default function EditProductPage() {
 
 
 
-
-
   async function removeImage(index:number){
 
 
@@ -152,6 +177,8 @@ export default function EditProductPage() {
 
 
   }
+
+
 
 
 
@@ -175,6 +202,8 @@ export default function EditProductPage() {
 
 
   }
+
+
 
 
 
@@ -206,6 +235,8 @@ export default function EditProductPage() {
 
 
   }
+
+
 
 
 
@@ -273,6 +304,7 @@ export default function EditProductPage() {
 
 
 
+
   async function updateProduct(){
 
 
@@ -301,6 +333,7 @@ export default function EditProductPage() {
 
 
 
+
       const {error}=await supabase
 
       .from("products")
@@ -308,19 +341,42 @@ export default function EditProductPage() {
       .update({
 
 
+
         name,
+
 
 
         price:Number(price),
 
 
+
+        old_price: oldPrice
+
+        ? Number(oldPrice)
+
+        : null,
+
+
+
+        sale_price: salePrice
+
+        ? Number(salePrice)
+
+        : null,
+
+
+
         description,
+
 
 
         fabric,
 
 
+
         fit,
+
+
 
 
 
@@ -336,7 +392,10 @@ export default function EditProductPage() {
 
 
 
+
+
         images:finalImages,
+
 
 
         image_url:
@@ -353,11 +412,14 @@ export default function EditProductPage() {
 
 
 
+
       if(error){
 
         throw error;
 
       }
+
+
 
 
 
@@ -435,137 +497,6 @@ export default function EditProductPage() {
 
 
 
-        <h2 className="font-semibold mb-4">
-
-          Current Images
-
-        </h2>
-
-
-
-        <div className="grid grid-cols-3 gap-4 mb-8">
-
-
-          {images.map((img,index)=>(
-
-
-            <div
-
-            key={img}
-
-            className="relative h-32 rounded-xl overflow-hidden border"
-
-            >
-
-
-              <Image
-
-              src={img}
-
-              alt="product"
-
-              fill
-
-              className="object-cover"
-
-              />
-
-
-
-              <button
-
-              onClick={()=>removeImage(index)}
-
-              className="
-              absolute
-              top-2
-              right-2
-              bg-black
-              text-white
-              w-8
-              h-8
-              rounded-full
-              "
-
-              >
-
-                X
-
-              </button>
-
-
-            </div>
-
-
-          ))}
-
-
-        </div>
-
-
-
-
-
-
-        <input
-
-        type="file"
-
-        multiple
-
-        accept="image/*"
-
-        onChange={(e)=>
-
-          selectNewImages(
-
-            Array.from(e.target.files || [])
-
-          )
-
-        }
-
-        className="w-full border p-4 rounded-xl mb-6"
-
-        />
-
-
-
-
-
-        {previewImages.length > 0 && (
-
-          <div className="grid grid-cols-3 gap-4 mb-8">
-
-
-            {previewImages.map((img,index)=>(
-
-
-              <img
-
-              key={img}
-
-              src={img}
-
-              alt="preview"
-
-              className="h-32 w-full object-cover rounded-xl"
-
-              />
-
-
-            ))}
-
-
-          </div>
-
-        )}
-
-
-
-
-
-
         <input
 
         value={name}
@@ -577,6 +508,8 @@ export default function EditProductPage() {
         className="w-full border p-4 rounded-xl mb-4"
 
         />
+
+
 
 
 
@@ -594,6 +527,40 @@ export default function EditProductPage() {
 
 
 
+
+
+        <input
+
+        value={oldPrice}
+
+        onChange={(e)=>setOldPrice(e.target.value)}
+
+        placeholder="Old Price"
+
+        className="w-full border p-4 rounded-xl mb-4"
+
+        />
+
+
+
+
+
+        <input
+
+        value={salePrice}
+
+        onChange={(e)=>setSalePrice(e.target.value)}
+
+        placeholder="Sale Price"
+
+        className="w-full border p-4 rounded-xl mb-4"
+
+        />
+
+
+
+
+
         <textarea
 
         value={description}
@@ -605,6 +572,8 @@ export default function EditProductPage() {
         className="w-full border p-4 rounded-xl mb-4"
 
         />
+
+
 
 
 
@@ -622,6 +591,8 @@ export default function EditProductPage() {
 
 
 
+
+
         <input
 
         value={fit}
@@ -633,8 +604,6 @@ export default function EditProductPage() {
         className="w-full border p-4 rounded-xl mb-4"
 
         />
-
-
 
 
 
@@ -665,8 +634,6 @@ export default function EditProductPage() {
 
 
         </div>
-
-
 
 
 

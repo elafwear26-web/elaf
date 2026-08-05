@@ -19,6 +19,10 @@ export default function ProductClient({
 
     price: number;
 
+    old_price:number;
+
+    sale_price:number;
+
     image: string;
 
     images?: string[];
@@ -46,7 +50,10 @@ export default function ProductClient({
 }) {
 
 
+
 const { addToCart } = useCart();
+
+
 
 
 
@@ -60,9 +67,13 @@ product.images && product.images.length > 0
 
 
 
+
+
 const [activeImage,setActiveImage] = useState(0);
 
 const [selectedSize,setSelectedSize] = useState("");
+
+
 
 
 
@@ -174,6 +185,7 @@ const selectedStock = sizes.find(
 
 
 
+
 function addProduct(){
 
 
@@ -185,6 +197,7 @@ alert("Please select size");
 return;
 
 }
+
 
 
 
@@ -203,13 +216,20 @@ return;
 
 
 
+
 addToCart({
 
 id:product.id,
 
 name:product.name,
 
-price:product.price,
+price:
+
+product.sale_price > 0
+
+? product.sale_price
+
+: product.price,
 
 image:images[activeImage],
 
@@ -236,8 +256,8 @@ alert("Added to cart");
 
 
 
-
 return (
+
 
 <main className="
 min-h-screen
@@ -248,6 +268,7 @@ py-16
 ">
 
 
+
 <div className="
 max-w-6xl
 mx-auto
@@ -255,6 +276,9 @@ grid
 md:grid-cols-2
 gap-12
 ">
+
+
+
 
 
 
@@ -282,11 +306,15 @@ className="object-cover"
 />
 
 
+
+</div>
+
+
+
 </div>
 
 
 
-</div>
 
 
 
@@ -300,6 +328,9 @@ justify-center
 ">
 
 
+
+
+
 <p className="
 text-gray-500
 tracking-[5px]
@@ -309,6 +340,7 @@ text-sm
 ELAF COLLECTION
 
 </p>
+
 
 
 
@@ -326,28 +358,141 @@ mt-5
 
 
 
-<p className="
-text-2xl
-mt-6
+
+
+
+
+<div className="mt-6">
+
+
+{
+
+product.sale_price > 0 ? (
+
+
+<div className="flex items-center gap-4">
+
+
+<span className="
+text-gray-400
+line-through
+text-xl
 ">
+
+EGP {product.old_price}
+
+</span>
+
+
+
+<span className="
+text-2xl
+font-semibold
+">
+
+EGP {product.sale_price}
+
+</span>
+
+
+
+</div>
+
+
+) : (
+
+
+<p className="text-2xl">
 
 EGP {product.price}
 
 </p>
 
 
+)
+
+
+}
+
+
+
+</div>
 
 
 
 
-<p className="
-text-gray-600
+
+
+
+
+
+<div className="
 mt-8
+space-y-5
+text-gray-600
 ">
+
+
+
+<p>
 
 {product.description}
 
 </p>
+
+
+
+
+
+<div>
+
+
+<p className="text-black font-semibold">
+
+Fabric
+
+</p>
+
+
+<p>
+
+{product.fabric}
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div>
+
+
+<p className="text-black font-semibold">
+
+Fit
+
+</p>
+
+
+<p>
+
+{product.fit}
+
+</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
 
 
 
@@ -372,11 +517,14 @@ SELECT SIZE
 
 
 
+
+
 <div className="
 flex
 gap-3
 flex-wrap
 ">
+
 
 
 {
@@ -402,6 +550,7 @@ py-3
 
 transition
 
+
 ${
 
 selectedSize === size.name
@@ -415,6 +564,7 @@ selectedSize === size.name
 ""
 
 }
+
 
 
 ${
@@ -442,6 +592,7 @@ size.stock <=0
 </button>
 
 
+
 ))
 
 
@@ -449,11 +600,13 @@ size.stock <=0
 
 
 
+
+
 </div>
 
 
-
 </div>
+
 
 
 
@@ -466,6 +619,7 @@ size.stock <=0
 
 selectedStock && selectedStock <=5 && (
 
+
 <p className="
 text-red-500
 mt-4
@@ -475,9 +629,11 @@ Only {selectedStock} left in stock
 
 </p>
 
+
 )
 
 }
+
 
 
 
@@ -512,6 +668,9 @@ ADD TO CART
 
 
 
+
+
+
 </div>
 
 
@@ -523,6 +682,7 @@ ADD TO CART
 
 
 </main>
+
 
 );
 

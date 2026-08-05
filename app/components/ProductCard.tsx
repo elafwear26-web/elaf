@@ -13,6 +13,10 @@ type Product = {
 
   price: string;
 
+  old_price?: string;
+
+  sale_price?: string;
+
   image: string;
 
   images?: string[];
@@ -20,6 +24,7 @@ type Product = {
   stock?: number;
 
 };
+
 
 
 
@@ -48,6 +53,7 @@ export default function ProductCard({
 
 
 
+
   const [activeImage,setActiveImage] = useState(0);
 
   const [nextImage,setNextImage] = useState(0);
@@ -55,6 +61,8 @@ export default function ProductCard({
   const [fade,setFade] = useState(false);
 
   const [lang,setLang] = useState("EN");
+
+
 
 
 
@@ -86,6 +94,7 @@ export default function ProductCard({
 
     function updateLanguage(){
 
+
       setLang(
 
         document.documentElement.lang === "ar"
@@ -96,7 +105,10 @@ export default function ProductCard({
 
       );
 
+
     }
+
+
 
 
 
@@ -109,15 +121,18 @@ export default function ProductCard({
 
     return ()=>{
 
+
       window.removeEventListener(
         "languagechange",
         updateLanguage
       );
 
+
     };
 
 
   },[]);
+
 
 
 
@@ -189,7 +204,6 @@ export default function ProductCard({
 
 
 
-
       setNextImage(next);
 
 
@@ -232,9 +246,6 @@ export default function ProductCard({
 
 
 
-
-
-
   return (
 
 
@@ -257,8 +268,8 @@ export default function ProductCard({
 
 
 
-
       <Link href={`/product/${product.id}`}>
+
 
 
 
@@ -334,6 +345,7 @@ export default function ProductCard({
               duration-700
 
 
+
               ${
                 fade
 
@@ -346,6 +358,7 @@ export default function ProductCard({
                 "opacity-0"
 
               }
+
 
 
               `}
@@ -391,9 +404,8 @@ export default function ProductCard({
 
 
 
-
-
           {
+
             product.stock === 0 && (
 
 
@@ -429,7 +441,9 @@ export default function ProductCard({
 
 
             )
+
           }
+
 
 
 
@@ -441,8 +455,6 @@ export default function ProductCard({
 
 
       </Link>
-
-
 
 
 
@@ -478,20 +490,69 @@ export default function ProductCard({
 
 
 
-        <p
 
-          className="
-          text-gray-500
-          mt-3
-          "
-
-        >
-
-          {product.price}
+        <div className="mt-3">
 
 
-        </p>
+        {
 
+          product.sale_price ? (
+
+
+            <div className="flex items-center gap-3">
+
+
+              <span className="
+              text-gray-400
+              line-through
+              "
+
+              >
+
+                {product.old_price}
+
+              </span>
+
+
+
+
+              <span className="
+              text-black
+              font-semibold
+              "
+
+              >
+
+                {product.sale_price}
+
+              </span>
+
+
+
+            </div>
+
+
+          ) : (
+
+
+            <p className="
+            text-gray-500
+            "
+
+            >
+
+              {product.price}
+
+            </p>
+
+
+          )
+
+
+        }
+
+
+        </div>
 
 
 

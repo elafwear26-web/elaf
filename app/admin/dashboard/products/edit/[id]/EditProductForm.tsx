@@ -19,6 +19,10 @@ export default function EditProductForm({
 
     price: number;
 
+    old_price: number | null;
+
+    sale_price: number | null;
+
     description: string;
 
     fabric: string;
@@ -45,6 +49,10 @@ export default function EditProductForm({
     name: product.name,
 
     price: product.price,
+
+    old_price: product.old_price || "",
+
+    sale_price: product.sale_price || "",
 
     description: product.description || "",
 
@@ -108,13 +116,13 @@ export default function EditProductForm({
 
 
 
-      // لو اختار صورة جديدة
 
       if (image) {
 
 
 
         const fileName = `${Date.now()}-${image.name}`;
+
 
 
 
@@ -165,28 +173,45 @@ export default function EditProductForm({
 
         .from("products")
 
-.update({
-  name: form.name,
-  price: Number(form.price),
-  description: form.description,
-  fabric: form.fabric,
-  fit: form.fit,
-  sizes: form.sizes,
-  stock: Number(form.stock),
+        .update({
 
-  image_url: imageUrl,
+          name: form.name,
 
-  images: [imageUrl], // تحديث أول صورة في المتجر أيضًا
-})
-
-        .eq("id", product.id);
+          price: Number(form.price),
 
 
+          old_price: form.old_price
+
+          ? Number(form.old_price)
+
+          : null,
 
 
+          sale_price: form.sale_price
+
+          ? Number(form.sale_price)
+
+          : null,
 
 
-      if (error) {
+          description: form.description,
+
+          fabric: form.fabric,
+
+          fit: form.fit,
+
+          sizes: form.sizes,
+
+          stock: Number(form.stock),
+
+
+          image_url: imageUrl,
+
+          images: [imageUrl],
+
+        })
+
+        .eq("id", product.id);      if (error) {
 
         throw error;
 
@@ -204,6 +229,7 @@ export default function EditProductForm({
       router.push("/admin/products");
 
       router.refresh();
+
 
 
 
@@ -289,7 +315,6 @@ export default function EditProductForm({
 
 
 
-
       <input
 
         name="name"
@@ -309,6 +334,7 @@ export default function EditProductForm({
 
 
 
+
       <input
 
         name="price"
@@ -322,6 +348,45 @@ export default function EditProductForm({
         className="w-full border p-4 rounded-xl"
 
       />
+
+
+
+
+
+
+      <input
+
+        name="old_price"
+
+        value={form.old_price}
+
+        onChange={handleChange}
+
+        placeholder="Old Price"
+
+        className="w-full border p-4 rounded-xl"
+
+      />
+
+
+
+
+
+
+      <input
+
+        name="sale_price"
+
+        value={form.sale_price}
+
+        onChange={handleChange}
+
+        placeholder="Sale Price"
+
+        className="w-full border p-4 rounded-xl"
+
+      />
+
 
 
 
@@ -361,6 +426,7 @@ export default function EditProductForm({
         className="w-full border p-4 rounded-xl"
 
       />
+
 
 
 
